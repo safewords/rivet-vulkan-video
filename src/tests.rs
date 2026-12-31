@@ -454,7 +454,10 @@ fn a_card(codec: Codec) -> Option<Box<dyn FixedFunction>> {
 #[test]
 fn a_card_makes_the_pictures_that_the_cpu_makes() {
     // Before the streams, which take minutes to make in a debug build.
-    if [Codec::H264, Codec::Hevc].into_iter().all(|c| a_card(c).is_none()) {
+    if [Codec::H264, Codec::Hevc]
+        .into_iter()
+        .all(|c| a_card(c).is_none())
+    {
         return;
     }
     let mut wrong = Vec::new();
